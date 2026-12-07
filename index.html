@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HELL RP — построй свою историю с нуля</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;900&family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- ===== ШАПКА ===== -->
+    <header class="header">
+        <div class="container header-inner">
+            <a href="#" class="logo">HELL<span>RP</span></a>
+
+            <nav class="nav">
+                <a href="#main" class="nav-link">Главная</a>
+                <a href="#roles" class="nav-link">Кто ты</a>
+                <a href="#features" class="nav-link">Возможности</a>
+                <a href="#news" class="nav-link">Новости</a>
+            </nav>
+
+            <a href="#download" class="btn btn-primary btn-sm">Играть</a>
+            <button class="btn btn-bugs" id="openBugs">Баги 🐞</button>
+            <button class="btn btn-support" id="openSupport">Поддержка 💬</button>
+
+            <div class="burger"><span></span><span></span><span></span></div>
+        </div>
+    </header>
+
+    <!-- ===== ОКНО БАГОВ ===== -->
+    <div class="modal-overlay" id="modalOverlay">
+        <div class="modal">
+            <div class="modal-header">
+                <h2>Сообщить о баге</h2>
+                <button class="modal-close" id="closeBugs">&times;</button>
+            </div>
+
+            <form id="bugForm">
+                <label for="nick">Ваш ник:</label>
+                <input type="text" id="nick" placeholder="Ваш ник в игре" required>
+
+                <label for="bugText">Опишите баг:</label>
+                <textarea id="bugText" placeholder="Что случилось и где?" required></textarea>
+
+                <button type="submit" class="btn btn-primary btn-send">Отправить</button>
+            </form>
+
+            <div class="bugs-list-wrap">
+                <h3>Список багов:</h3>
+                <div id="bugsList"></div>
+                <button class="btn-clear" id="clearBugs">Очистить всё</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== ОКНО ПОДДЕРЖКИ ===== -->
+    <div class="modal-overlay" id="supportOverlay">
+        <div class="modal">
+            <div class="modal-header">
+                <h2>Обращение в поддержку</h2>
+                <button class="modal-close" id="closeSupport">&times;</button>
+            </div>
+
+            <form id="supportForm">
+                <label for="supNick">Ваш ник:</label>
+                <input type="text" id="supNick" placeholder="Ваш ник в игре" required>
+
+                <label for="supTopic">Тема обращения:</label>
+                <select id="supTopic">
+                    <option>Проблема с аккаунтом</option>
+                    <option>Разбан / понижение срока</option>
+                    <option>Жалоба на игрока</option>
+                    <option>Вопрос по донату</option>
+                    <option>Другое</option>
+                </select>
+
+                <label for="supText">Опишите проблему:</label>
+                <textarea id="supText" placeholder="Расскажите, что случилось..." required></textarea>
+
+                <button type="submit" class="btn btn-primary btn-send">Отправить</button>
+            </form>
+
+            <div class="bugs-list-wrap">
+                <h3>Мои обращения:</h3>
+                <div id="supportList"></div>
+                <button class="btn-clear" id="clearSupport">Очистить всё</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== ГЛАВНЫЙ ЭКРАН ===== -->
+    <section class="hero" id="main">
+        <div class="hero-bg"></div>
+        <div class="hero-glow"></div>
+
+        <div class="container hero-content">
+            <h1 class="hero-title">
+                ГОРОД, ГДЕ У КАЖДОГО<br>
+                <span class="accent">ЕСТЬ СВОЯ РОЛЬ</span>
+            </h1>
+
+            <p class="hero-text">
+                Открытый мир в пост-советском стиле: торги, патрули, банды, бизнес.
+                Никаких готовых сценариев — твою историю пишут твои решения,
+                случайные встречи и умение находить общий язык с любыми людьми.
+                Создай персонажа, который отражает твои мечты — и проверь,
+                сможешь ли он выжить в мире, который ощущается по-настоящему.
+            </p>
+
+            <div class="hero-buttons">
+                <a href="https://disk.yandex.ru/d/-_f6bTUhbK_DZw" class="btn btn-primary" target="_blank" rel="noopener noreferrer">
+                    СКАЧАТЬ Server.Connect
+                </a>
+                <a href="https://t.me/HellCrmpX" class="btn btn-ghost" target="_blank" rel="noopener noreferrer">
+                    Telegram
+                </a>
+            </div>
+
+            <div class="ip-copy">
+                <span class="ip-text">HELL-RP</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== ПОЛОСА СТАТИСТИКИ ===== -->
+    <section class="stats-bar">
+        <div class="container stats-inner">
+            <div class="stat">
+                <span class="stat-num">400+</span>
+                <span class="stat-label">Автомобилей</span>
+            </div>
+            <div class="stat">
+                <span class="stat-num">21</span>
+                <span class="stat-label">Сервер</span>
+            </div>
+            <div class="stat">
+                <span class="stat-num">40+</span>
+                <span class="stat-label">Работ и профессий</span>
+            </div>
+            <div class="stat">
+                <span class="stat-num">24/7</span>
+                <span class="stat-label">События и ивенты</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== КЕМ ТЫ СТАНЕШЬ ===== -->
+    <section class="roles" id="roles">
+        <div class="container">
+            <h2 class="section-title">Кем ты <span class="accent">станешь?</span></h2>
+            <p class="section-subtitle">Это больше, чем онлайн-игра. Каждый квартал, каждая дверь — новая глава твоей истории</p>
+
+            <div class="roles-grid">
+                <div class="role-card">
+                    <div class="role-icon">🗡</div>
+                    <h3>Бандит</h3>
+                    <p class="role-quote">«Сила, страх и уважение — моя валюта»</p>
+                    <p>Закон — для тех, кто не может решить дела миром. В этом городе каждый кому-то должен, и рано или поздно долги придётся отдать.</p>
+                </div>
+                <div class="role-card">
+                    <div class="role-icon">🎖</div>
+                    <h3>Военный</h3>
+                    <p class="role-quote">«Дисциплина, честь и приказ!»</p>
+                    <p>Пока другие спорят и ищут оправдания, ты выполняешь миссию. Хладнокровие — то, что сохраняет жизнь, когда начинается настоящая борьба.</p>
+                </div>
+                <div class="role-card">
+                    <div class="role-icon">👮</div>
+                    <h3>Полицейский</h3>
+                    <p class="role-quote">«Закон, порядок и справедливость»</p>
+                    <p>Порядок сам себя не поддержит. Одни видят в тебе героя, другие — помеху бизнесу. Пока на тебе значок, закон остаётся законом.</p>
+                </div>
+                <div class="role-card">
+                    <div class="role-icon">🩺</div>
+                    <h3>Врач</h3>
+                    <p class="role-quote">«Спасать жизни — мой долг»</p>
+                    <p>На операционном столе нет друзей и врагов — есть человек, которому нужна помощь, и время, которое уходит слишком быстро.</p>
+                </div>
+                <div class="role-card">
+                    <div class="role-icon">🔧</div>
+                    <h3>Работяга</h3>
+                    <p class="role-quote">«Дело мастера боится»</p>
+                    <p>Дальнобойщик, механик, фермер — честным трудом здесь не слабеют. Хочешь огород и домик в деревне? Пожалуйста. Хочешь квартиру в городе? Заработай.</p>
+                </div>
+                <div class="role-card">
+                    <div class="role-icon">💼</div>
+                    <h3>Бизнесмен</h3>
+                    <p class="role-quote">«Контракты, капитал и влияние»</p>
+                    <p>Время — деньги, а деньги — это время, которое я трачу на заработок нового. Город держат на заводах, дорогах и людях — но не только на них.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== ВОЗМОЖНОСТИ ===== -->
+    <section class="features" id="features">
+        <div class="container">
+            <h2 class="section-title">Что ждёт тебя <span class="accent">в городе</span></h2>
+
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">🚗</div>
+                    <h3>Автомобили и тюнинг</h3>
+                    <p>Более 400 машин с обширным тюнингом и покрасками — утоли жажду скорости в уличных гонках.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🏠</div>
+                    <h3>Недвижимость</h3>
+                    <p>Скупай недвижимость на заработанные деньги и обустраивай интерьер под себя. Деревня с огородом или пентхаус — решать тебе.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🧍</div>
+                    <h3>Кастомизация</h3>
+                    <p>Выбор пола и внешности, огромный арсенал одежды и аксессуаров. Стань по-настоящему уникальным.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🎙</div>
+                    <h3>Голосовой чат</h3>
+                    <p>Живая речь вместо текста: отыгрывать роль голосом — совсем другой уровень погружения.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🏛</div>
+                    <h3>Госструктуры</h3>
+                    <p>Полиция, армия, больница, мэрия — множество фракций и работ, где каждый найдёт своё место.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🎟</div>
+                    <h3>Сезонный пропуск</h3>
+                    <p>Выполняй ежедневные задания и получай эксклюзивные автомобили, внешность и кейсы. Новинки — каждый сезон.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== НОВОСТИ ===== -->
+    <section class="news" id="news">
+        <div class="container">
+            <h2 class="section-title">Последние <span class="accent">новости</span></h2>
+
+            <div class="news-grid">
+                <article class="news-card">
+                    <div class="news-tag">Обновление</div>
+                    <time class="news-date">4 декабря 2026</time>
+                    <h3>Патч 2.1.5: исправления и улучшения</h3>
+                    <p>Исправили отображение тюнинга и винилов в СТО, доработали HUD и добавили новые детали интерьера.</p>
+                </article>
+                <article class="news-card">
+                    <div class="news-tag">Ивент</div>
+                    <time class="news-date">1 декабря 2026</time>
+                    <h3>Итоги события: игроки собрали 57 млн</h3>
+                    <p>Самым популярным призом стал винил «Черепа и свечи», а самым редким — рюкзак «Зашитый мишка».</p>
+                </article>
+                <article class="news-card">
+                    <div class="news-tag">Объявление</div>
+                    <time class="news-date">28 ноября 2026</time>
+                    <h3>Открыт бета-тест ПК-версии</h3>
+                    <p>Скачивай лаунчер и заходи в обновлённую версию. Весь прогресс и имущество полностью сохраняются.</p>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== КАК НАЧАТЬ ===== -->
+    <section class="download" id="download">
+        <div class="container download-inner">
+            <h2 class="section-title">Начать <span class="accent">играть</span></h2>
+            <p class="section-subtitle">Скачай лаунчер, введи ник и нажми «Играть»</p>
+
+            <a href="https://disk.yandex.ru/d/-_f6bTUhbK_DZw" class="btn btn-primary btn-big" target="_blank" rel="noopener noreferrer">
+                ⬇ СКАЧАТЬ Server.connect
+            </a>
+
+            <div class="ip-box">
+                <span class="ip-label">IP сервера:</span>
+                <span class="ip-value">HELL-RP.ru:4402</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== ПОДВАЛ ===== -->
+    <footer class="footer">
+        <div class="container footer-inner">
+            <span class="footer-logo">HELL<span>RP</span></span>
+            <p class="footer-text">© 2026 HELL RP. Фан-проект, не связан с разработчиками игры.</p>
+            <div class="footer-social">
+                <a href="https://t.me/ТВОЙ_НИК" class="social-link" target="_blank" rel="noopener noreferrer">TG</a>
+                <a href="#" class="social-link">VK</a>
+                <a href="#" class="social-link">YT</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
